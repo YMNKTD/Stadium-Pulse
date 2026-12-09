@@ -1,0 +1,15 @@
+[{
+  "imagePath": "./targets/ce-front.jpg",
+  "metadata": {},
+  "name": "target-image",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 0,
+    "width": 480,
+    "height": 640,
+    "originalWidth": 480,
+    "originalHeight": 640,
+    "isRotated": true
+  }
+}]

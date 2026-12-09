@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebAR App</title>
+    <script src="./external/xr/xr.js" data-preload-chunks="slam"></script>
+    <script src="./external/xrextras/xrextras.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #renderCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            display: block;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="top-bar" class="hidden">
+        CE DATA Device
+    </div>
+
+    <div id="onboarding-panel" class="hidden">
+
+        <img id="target-preview" alt="Target image" class="target-thumbnail">
+        <h2>Find the target image</h2>
+
+        <p> Keep the target image visible at all times </p>
+         
+    </div>
+
+    <input type="checkbox" id="menu-toggle" hidden>
+        <label for="menu-toggle" id="menu-button" class="hidden">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div id="menu-panel" class="hidden">
+            <div class="menu-header">
+                DATA DEVICE
+            </div>
+
+            <div class="menu-body">
+                <div class="menu-section">
+                    <div class="menu-section-title">Content</div>
+                    <label class="menu-row">
+                        <input type="checkbox" id="gestures-toggle">
+                        <span>Enable Transform</span>
+                    </label>
+                </div>
+                <div class="menu-section">
+                    <div class="menu-section-title">
+                        MQTT Connection
+                    </div>
+                    <div class="mqtt-status disconnected" id="mqtt-status">
+                        <span class="mqtt-dot"></span>
+                        <span class="mqtt-label">Disconnected</span>
+                    </div>
+
+                    <form id="mqtt-form">
+                        <label class="menu-field">
+                        <span>Broker Address</span>
+                        <input type="text" id="mqtt-broker" placeholder="broker.address">
+                        </label>
+
+                        <label class="menu-field">
+                        <span>User ID</span>
+                        <input type="text" id="mqtt-user" autocomplete="username">
+                        </label>
+
+                        <label class="menu-field">
+                        <span>Password</span>
+                        <input type="password" id="mqtt-password" autocomplete="current-password">
+                        </label>
+
+                        <button type="button" id="mqtt-connect">
+                        Connect
+                        </button>
+
+                        <button type="button" id="mqtt-disconnect">
+                        Disconnect
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <canvas id="renderCanvas"></canvas>
+    <script type="module" src="/src/index.js"></script>
+</body>
+</html>

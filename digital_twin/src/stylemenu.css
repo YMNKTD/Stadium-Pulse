@@ -1,0 +1,215 @@
+/* ---------- MENU BUTTON ---------- */
+
+#menu-button {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    z-index: 1100;
+    cursor: pointer;
+}
+
+#menu-button span {
+    height: 2px;
+    width: 100%;
+    background: rgb(255, 255, 255);
+    border-radius: 999px;
+
+    transition: .25s ease;
+}
+
+/* Animate into X */
+
+#menu-toggle:checked + #menu-button span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+#menu-toggle:checked + #menu-button span:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-toggle:checked + #menu-button span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- FULLSCREEN PANEL ---------- */
+
+#menu-panel {
+    position: fixed;
+    inset: 0;
+    
+
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(16px);
+
+    z-index: 1050;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .25s ease;
+}
+
+#menu-toggle:checked ~ #menu-panel {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ---------- HEADER ---------- */
+
+.menu-header {
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, .8),
+        rgba(0, 0, 0, 0)
+    );
+
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ---------- BODY ---------- */
+
+.menu-body {
+    padding: 80px 24px 24px;
+
+    color: white;
+    font-size: 1rem;
+}
+
+/* ---------- SETTINGS CARDS ---------- */
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 16px;
+    margin-bottom: 16px;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, .05);
+    backdrop-filter: blur(12px);
+}
+
+/* ---------- SECTION TITLE ---------- */
+
+.menu-section-title {
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ---------- SIMPLE ROW ---------- */
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+}
+
+.menu-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- FORM FIELDS ---------- */
+
+.menu-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    color: white;
+    font-size: 0.9rem;
+}
+
+.menu-field input {
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, .10);
+    color: white;
+
+    box-sizing: border-box;
+}
+
+.menu-field input::placeholder {
+    color: rgba(255, 255, 255, .50);
+}
+
+.menu-field input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, .15);
+}
+
+/* ---------- BUTTONS ---------- */
+
+.menu-section button {
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, .15);
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .1s ease;
+}
+
+.menu-section button:hover {
+    background: rgba(255, 255, 255, .25);
+}
+
+.menu-section button:active {
+    transform: scale(.98);
+}
+
+/* Specific styles */
+.mqtt-status {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   margin-bottom: 12px;
+   color: white;
+   font-size: 0.9rem;
+}
+
+.mqtt-dot {
+   width: 10px;
+   height: 10px;
+   border-radius: 50%;
+   background: #ff4d4d;
+}
+
+.mqtt-status.connected .mqtt-dot {
+   background: #2ecc71;
+}
+
+.mqtt-status.disconnected .mqtt-dot {
+   background: #ff4d4d;
+}
