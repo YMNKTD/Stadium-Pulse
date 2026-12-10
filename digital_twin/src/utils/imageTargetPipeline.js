@@ -193,20 +193,23 @@ document.getElementById("mqtt-disconnect")
             [3, 14]
         ]);
         const rowNamePattern =
-            /^Clone of L([1-3])_[NEWS]_R(\d+)(?:$|[^0-9])/i;
+            /^Clone of L([1-3])_(?:[NEWS]|NE|NW|SE|SW)_R(\d+)(?:$|[^0-9])/i;
         const rowMaterials = new WeakMap();
-        const filledColor = new Color3(1, 0, 0);
         const unfilledColor = new Color3(1, 1, 1);
+        const maxCapacity = 68013;
 
         function setRowFill(value) {
-            const x = Number(value);
-            if (!Number.isFinite(x)) {
-                console.warn("Row-fill value must be a finite number:", value);
+            const capacity = Number(value);
+            if (!Number.isFinite(capacity)) {
+                console.warn("Ignoring invalid capacity value:", value);
                 return;
             }
 
-            // x is the number of rows to fill, ordered from L1 through L3.
-            const filledRowCount = Math.max(0, Math.min(24, Math.floor(x)));
+            // Map the capacity range 0-68013 onto the 24 rows, from L1 to L3.
+            const boundedCapacity = Math.max(0, Math.min(maxCapacity, capacity));
+            const filledRowCount = Math.floor(
+                (boundedCapacity / maxCapacity) * 24
+            );
 
             for (const mesh of originModel.getChildMeshes()) {
                 const match = mesh.name.match(rowNamePattern);
@@ -219,7 +222,9 @@ document.getElementById("mqtt-disconnect")
 
                 const rowIndex = rowOffsets.get(level) + rowNumber - 1;
                 const color =
-                    rowIndex < filledRowCount ? filledColor : unfilledColor;
+                    rowIndex < filledRowCount
+                        ? Color3.FromHSV((1 - rowIndex / 23) * 245, 1, 0.5)
+                        : unfilledColor;
 
                 let material = rowMaterials.get(mesh);
                 if (!material) {
@@ -234,22 +239,9 @@ document.getElementById("mqtt-disconnect")
 
                 if ("albedoColor" in material) {
                     material.albedoColor = color.clone();
-                } else if ("diffuseColor" in material) {
-                    material.diffuseColor = color.clone();
                 }
             }
         }
-
-        // Demo x rises from 0 to 24; replace this timer with MQTT updates later.
-        let dummyX = 0;
-        setRowFill(dummyX);
-        const demoTimer = setInterval(() => {
-            dummyX = Math.min(dummyX + 1, 24);
-            setRowFill(dummyX);
-            if (dummyX === 24) clearInterval(demoTimer);
-        }, 1000);
-
-        scene.onDisposeObservable.add(() => clearInterval(demoTimer));
 
         // Run once when an image target is detected
         scene.onXrImageFoundObservable.add(event => {
@@ -263,13 +255,31 @@ document.getElementById("mqtt-disconnect")
                 if (gesturesEnabled){
                     setGestureTarget(gesturesTarget);
                 }
-                mqttSubscriber.subscribeToTopic('UCL/OPS/206b/coach/bx19/SLS',(topic,payload)=>{
-                    const data = JSON.parse(payload);
-                    // The const data must be pass as a float or integer value, not as a JSON object
-                    // check in the console what format is received and if needed, access the exact sub-value
-                    console.log(data)
+                mqttSubscriber.subscribeToTopic('student/zcabaxi/stadium/stadium_01',(topic,payload)=>{
+                    let data;
+                    try {
+                        data = JSON.parse(payload);
+                    } catch {
+                        data = payload.trim();
+                    }
 
-                    })
+                    const value =
+                        data !== null && typeof data === "object"
+                            ? data.capacity
+                            : undefined;
+                    const x = Number(value);
+                    if (!Number.isFinite(x)) {
+                        console.warn(
+                            `Ignoring invalid row-fill MQTT value from ${topic}:`,
+                            payload
+                        );
+                        return;
+                    }
+                    console.log(x);
+                    setRowFill(x);
+                });
+
+                
             }
         });
 
