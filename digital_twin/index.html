@@ -24,7 +24,7 @@
 </head>
 <body>
     <div id="top-bar" class="hidden">
-        CE DATA Device
+        London Stadium Digital Twin
     </div>
 
     <div id="onboarding-panel" class="hidden">
@@ -36,6 +36,64 @@
          
     </div>
 
+    <section id="stadium-dashboard" class="hidden" aria-label="Stadium live data">
+        <button
+            id="dashboard-drag-handle"
+            class="dashboard-drag-handle"
+            type="button"
+            aria-label="Hide dashboard"
+            title="Swipe down or tap to hide"
+        >
+            <span></span>
+        </button>
+        <h2>Stadium capacity</h2>
+        <progress id="stadium-capacity-progress" max="68013" value="0"></progress>
+        <p id="stadium-capacity-label">Waiting for capacity data</p>
+
+        <h2>Entrance crowdedness</h2>
+        <div id="entrance-gauges">
+            <div class="entrance-gauge-card">
+                <div class="entrance-gauge" data-entrance="01" role="img" aria-label="Entrance 01: waiting for data">
+                    <span>--%</span>
+                </div>
+                <span>Entrance 01</span>
+            </div>
+            <div class="entrance-gauge-card">
+                <div class="entrance-gauge" data-entrance="02" role="img" aria-label="Entrance 02: waiting for data">
+                    <span>--%</span>
+                </div>
+                <span>Entrance 02</span>
+            </div>
+            <div class="entrance-gauge-card">
+                <div class="entrance-gauge" data-entrance="03" role="img" aria-label="Entrance 03: waiting for data">
+                    <span>--%</span>
+                </div>
+                <span>Entrance 03</span>
+            </div>
+            <div class="entrance-gauge-card">
+                <div class="entrance-gauge" data-entrance="04" role="img" aria-label="Entrance 04: waiting for data">
+                    <span>--%</span>
+                </div>
+                <span>Entrance 04</span>
+            </div>
+            <div class="entrance-gauge-card">
+                <div class="entrance-gauge" data-entrance="05" role="img" aria-label="Entrance 05: waiting for data">
+                    <span>--%</span>
+                </div>
+                <span>Entrance 05</span>
+            </div>
+        </div>
+    </section>
+    <button
+        id="dashboard-reopen-handle"
+        class="dashboard-reopen-handle hidden"
+        type="button"
+        aria-label="Show dashboard"
+        title="Swipe up or tap to show"
+    >
+        Show dashboard
+    </button>
+
     <input type="checkbox" id="menu-toggle" hidden>
         <label for="menu-toggle" id="menu-button" class="hidden">
             <span></span>
@@ -45,7 +103,7 @@
 
         <div id="menu-panel" class="hidden">
             <div class="menu-header">
-                DATA DEVICE
+                LONDON STADIUM DIGITAL TWIN
             </div>
 
             <div class="menu-body">
@@ -56,7 +114,7 @@
                         <span>Enable Transform</span>
                     </label>
                 </div>
-                <div class="menu-section">
+                <!-- <div class="menu-section">
                     <div class="menu-section-title">
                         MQTT Connection
                     </div>
@@ -89,7 +147,7 @@
                         Disconnect
                         </button>
                     </form>
-                </div>
+                </div> -->
             </div>
         </div>
     <canvas id="renderCanvas"></canvas>
