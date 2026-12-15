@@ -97,12 +97,12 @@ let gestureStartRotation = 0;
     const sensitivity = 0.01; // Adjust this value to control rotation speed
     const yaw = Quaternion.RotationAxis(
         Axis.Y,
-        (panStartX - ev.deltaX) * sensitivity
+        (ev.deltaX - panStartX) * sensitivity
     );
 
     const pitch = Quaternion.RotationAxis(
         Axis.X,
-        (panStartY - ev.deltaY) * sensitivity
+        (ev.deltaY - panStartY) * sensitivity
     );
 
     target.rotationQuaternion = panStartQuat.multiply(yaw).multiply(pitch);

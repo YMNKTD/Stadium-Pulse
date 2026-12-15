@@ -76,6 +76,12 @@ export function createImageTargetPipeline({
             // selectedMeshes,
             // pulseMaterial
         } = content;
+        const targetRotationOffset =
+            Quaternion.RotationAxis(Axis.Y, -Math.PI / 2).multiply(
+                    Quaternion.RotationAxis(Axis.Z, Math.PI / 6)
+                ).multiply(
+                    Quaternion.RotationAxis(Axis.X, Math.PI / 6)
+                );
 
         const mqttBrokerAddress =
             import.meta.env.VITE_MQTT_BROKER_ADDRESS;
@@ -197,13 +203,15 @@ export function createImageTargetPipeline({
         const entranceMeshLetters = ["A", "C", "E", "G", "J"];
         const meshMaterials = new WeakMap();
         const unfilledColor = new Color3(1, 1, 1);
-        const maxCapacity = 68013;
+        const maxCapacity = 62500;
         const capacityProgress =
             document.getElementById("stadium-capacity-progress");
         const capacityLabel =
             document.getElementById("stadium-capacity-label");
         const stadiumDashboard =
             document.getElementById("stadium-dashboard");
+        const dashboardCurrentTime =
+            document.getElementById("dashboard-current-time");
         const dashboardDragHandle =
             document.getElementById("dashboard-drag-handle");
         const dashboardReopenHandle =
@@ -214,6 +222,16 @@ export function createImageTargetPipeline({
                 gauge => [gauge.dataset.entrance, gauge]
             )
         );
+        function updateDashboardTime(value) {
+            if (value === undefined || value === null || value === "") {
+                return;
+            }
+
+            const simulatedTime = String(value);
+            dashboardCurrentTime.textContent =
+                `Simulated time: ${simulatedTime}`;
+        }
+
         let dashboardDragStartY = null;
         let dashboardDragDistance = 0;
         let ignoreDashboardClick = false;
@@ -350,7 +368,7 @@ export function createImageTargetPipeline({
                 return;
             }
 
-            // Map the capacity range 0-68013 onto the 24 rows, from L1 to L3.
+            // Map the capacity range 0-62500 onto the 24 rows, from L1 to L3.
             const boundedCapacity = Math.max(0, Math.min(maxCapacity, capacity));
             const filledRowCount = Math.floor(
                 (boundedCapacity / maxCapacity) * 24
@@ -431,11 +449,11 @@ export function createImageTargetPipeline({
             }
         }
 
-        const stadiumTopic = "student/zcabaxi/stadium/stadium_01";
+        const stadiumTopic = "student/CASA0019/stadium/stadium_01";
         const entranceTopics = Array.from(
             { length: 5 },
             (_, index) =>
-                `student/zcabaxi/stadium/entrances/stadium_entrance_0${String(index + 1)}`
+                `student/CASA0019/stadium/entrances/stadium_entrance_0${String(index + 1)}`
         );
         let stadiumTopicsSubscribed = false;
 
@@ -463,6 +481,8 @@ export function createImageTargetPipeline({
                         );
                         return;
                     }
+
+                    updateDashboardTime(data.time);
 
                     if (
                         topic === stadiumTopic ||
@@ -524,18 +544,17 @@ export function createImageTargetPipeline({
                 event.position.z
             );
         
-            // Create a quaternion before applying the tracked rotation
-            originModel.rotationQuaternion ??= new Quaternion();
-
-            originModel.rotationQuaternion.set(
+            const trackedRotation = new Quaternion(
                 event.rotation.x,
                 event.rotation.y,
                 event.rotation.z,
                 event.rotation.w
             );
+            originModel.rotationQuaternion =
+                trackedRotation.multiply(targetRotationOffset);
 
             // Scale the content relative to the physical image target
-            originModel.scaling.set(3.5, 3.5, 3.5);
+            originModel.scaling.set(3,3,3);
         });
 
        // Run when an image target is no longer visible
