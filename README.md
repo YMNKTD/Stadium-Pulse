@@ -84,20 +84,31 @@ Alternatively, visit the [published website](https://ymnktd.github.io/Stadium-Pu
 
 ## Credits
 
+**Monong Yang** modelled the stadium exterior in Autodesk Fusion 360, contributed to the preliminary design and modelling of the gear transmission mechanism, and prepared the PDF files for laser cutting.
+
+
+
 11111
+
+
+
 
 ### Team Members
 
 **Group: Chinese Can Fly**
 
-- [Anthony Xie](https://github.com/anthony-xie)
-- [Jinhao Zhong](https://github.com/Jinhao-cmd)
-- [Monong Yang](https://github.com/YMNKTD)
-- [Qingshan Zhang](https://github.com/Leocean22)
+- Anthony Xie – [https://github.com/anthony-xie](https://github.com/anthony-xie)
+- Jinhao Zhong – [https://github.com/Jinhao-cmd](https://github.com/Jinhao-cmd)
+- Monong Yang – [https://github.com/YMNKTD](https://github.com/YMNKTD)
+- Qingshan Zhang – [https://github.com/Leocean22](https://github.com/Leocean22)
 
 ### Declaration of AI Use
 
-11111
+AI tools were used to support the development of this project in the following areas:
+
+- **Claude (via a plugin):** Assisted with the 3D modelling of the stadium exterior in Autodesk Fusion 360 and the preparation of laser-cutting files.
+- **Claude:** Assisted with generating code for servo motor control and LED lighting.
+- **ChatGPT:** Assisted with proofreading and refining the written documentation.
 
 ## License
 
