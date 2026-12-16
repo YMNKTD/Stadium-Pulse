@@ -31,7 +31,7 @@ The augmented digital twin provides additional information about stadium occupan
 
 | Category | Technologies |
 |---|---|
-| 3D Modelling | Autodesk Fusion 360 |
+| 3D Modelling | Autodesk Fusion 360, Rhino |
 | Fabrication | 3D Printing |
 | Physical Visualisation | LEDs, Servo Motors |
 | Digital Twin | Babylon.js, 8th Wall |
@@ -86,9 +86,10 @@ Alternatively, visit the [published website](https://ymnktd.github.io/Stadium-Pu
 
 **Monong Yang** modelled the stadium exterior in Autodesk Fusion 360, contributed to the preliminary design and modelling of the gear transmission mechanism, and prepared the PDF files for laser cutting.
 
+**Qingshan Zhang** refined the 3D models, tuned the gear transmission mechanism for smooth operation, and filmed and produced the website video.
 
+#write here!!
 
-11111
 
 
 
