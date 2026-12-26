@@ -1,2 +1,1 @@
-
-The current photos and videos are placeholders and will be replaced later.
+Website Link: https://ymnktd.github.io/Stadium-Pulse/

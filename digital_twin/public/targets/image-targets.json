@@ -1,5 +1,5 @@
 [{
-  "imagePath": "./targets/ce-front.jpg",
+  "imagePath": "./targets/westham.webp",
   "metadata": {},
   "name": "target-image",
   "type": "PLANAR",
@@ -12,4 +12,20 @@
     "originalHeight": 640,
     "isRotated": true
   }
-}]
+},
+{
+  "imagePath": "./targets/football_pitch_w_wh.jpg",
+  "metadata": {},
+  "name": "target-image2",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 0,
+    "width": 480,
+    "height": 640,
+    "originalWidth": 480,
+    "originalHeight": 640,
+    "isRotated": true
+  }
+}
+]
